@@ -14,7 +14,10 @@ android_app {
     dex_preopt: {
         enabled: false,
     },
-    required: ["privapp-permissions-notgameturbo.xml"],
+    required: [
+        "privapp-permissions-notgameturbo.xml",
+        "init.notgameturbo.rc",
+    ],
     static_libs: [
         "SettingsLibSliderPreference",
         "androidx.appcompat_appcompat",
@@ -29,5 +32,13 @@ prebuilt_etc {
     name: "privapp-permissions-notgameturbo.xml",
     src: "privapp-permissions-notgameturbo.xml",
     sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+
+prebuilt_etc {
+    name: "init.notgameturbo.rc",
+    src: "init/init.notgameturbo.rc",
+    sub_dir: "init",
     system_ext_specific: true,
 }

@@ -1,0 +1,5 @@
+on post-fs-data
+    # Xiaomi Touch backend for NotGameTurbo
+    chmod 0666 /sys/class/touch/touch_dev/game_mode
+    chmod 0666 /sys/class/touch/touch_dev/bump_sample_rate
+    chmod 0666 /sys/class/touch/touch_dev/touch_filters
