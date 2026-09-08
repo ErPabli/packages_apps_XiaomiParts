@@ -3,14 +3,17 @@ BOARD_VENDOR_SEPOLICY_DIRS += packages/apps/XiaomiParts/sepolicy/vendor
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += packages/apps/XiaomiParts/sepolicy/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += packages/apps/XiaomiParts/sepolicy/private
 
+# Xiaomi Features hub
+PRODUCT_PACKAGES += \
+    XiaomiFeatures
+
 # Soong
 PRODUCT_SOONG_NAMESPACES += \
     packages/apps/XiaomiParts
 
-ifeq ($(TARGET_USE_CLEARSPEAKER),true)
+# ClearSpeaker is enabled for umi.
 PRODUCT_PACKAGES += \
     ClearSpeaker
-endif
 ifeq ($(TARGET_USE_SATURATIONSLIDER),true)
 PRODUCT_PACKAGES += \
     Saturation

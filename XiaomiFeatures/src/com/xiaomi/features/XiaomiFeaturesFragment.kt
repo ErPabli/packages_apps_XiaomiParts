@@ -1,0 +1,151 @@
+package com.xiaomi.features
+
+import android.content.ActivityNotFoundException
+import android.content.ComponentName
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.widget.Toast
+import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
+
+class XiaomiFeaturesFragment : SettingsBasePreferenceFragment() {
+
+    override fun onCreatePreferences(
+        savedInstanceState: Bundle?,
+        rootKey: String?,
+    ) {
+        val context = requireContext()
+        val screen = preferenceManager.createPreferenceScreen(context)
+
+        addCategoryIfAvailable(
+            screen = screen,
+            title = getString(R.string.category_display),
+            entries = listOf(
+                FeatureEntry(
+                    title = getString(R.string.dc_dimming_title),
+                    summary = getString(R.string.dc_dimming_summary),
+                    packageName = "com.android.dcdimming",
+                    className = "com.android.dcdimming.DcDimmingSettingsActivity",
+                ),
+                FeatureEntry(
+                    title = getString(R.string.saturation_title),
+                    summary = getString(R.string.saturation_summary),
+                    packageName = "com.android.saturation",
+                    className = "com.android.saturation.SaturationActivity",
+                ),
+            ),
+        )
+
+        addCategoryIfAvailable(
+            screen = screen,
+            title = getString(R.string.category_touch),
+            entries = listOf(
+                FeatureEntry(
+                    title = getString(R.string.xiaomi_touch_title),
+                    summary = getString(R.string.xiaomi_touch_summary),
+                    packageName = "com.grewal.notgamemode",
+                    className = "com.grewal.notgamemode.GameModeActivity",
+                ),
+                FeatureEntry(
+                    title = getString(R.string.touch_diagnostics_title),
+                    summary = getString(R.string.touch_diagnostics_summary),
+                    packageName = "com.grewal.notgamemode",
+                    className = "com.grewal.notgamemode.DebugActivity",
+                ),
+            ),
+        )
+
+        addCategoryIfAvailable(
+            screen = screen,
+            title = getString(R.string.category_hardware),
+            entries = listOf(
+                FeatureEntry(
+                    title = getString(R.string.clear_speaker_title),
+                    summary = getString(R.string.clear_speaker_summary),
+                    packageName = "com.android.clearspeaker",
+                    className = "com.android.clearspeaker.ClearSpeakerActivity",
+                ),
+            ),
+        )
+
+        // Thermal / performance intentionally omitted until the UMI
+        // thermal backend and sconfig mapping are validated.
+
+        preferenceScreen = screen
+    }
+
+    private fun addCategoryIfAvailable(
+        screen: androidx.preference.PreferenceScreen,
+        title: String,
+        entries: List<FeatureEntry>,
+    ) {
+        val availableEntries = entries.filter { isComponentAvailable(it) }
+
+        if (availableEntries.isEmpty()) {
+            return
+        }
+
+        val category = PreferenceCategory(requireContext()).apply {
+            this.title = title
+        }
+
+        screen.addPreference(category)
+
+        availableEntries.forEach { entry ->
+            category.addPreference(createPreference(entry))
+        }
+    }
+
+    private fun createPreference(entry: FeatureEntry): Preference {
+        val context = requireContext()
+        val component = ComponentName(entry.packageName, entry.className)
+
+        return Preference(context).apply {
+            title = entry.title
+            summary = entry.summary
+            isIconSpaceReserved = false
+
+            setOnPreferenceClickListener {
+                try {
+                    startActivity(
+                        Intent()
+                            .setComponent(component)
+                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                    )
+                } catch (_: ActivityNotFoundException) {
+                    Toast.makeText(
+                        context,
+                        R.string.feature_unavailable,
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+                true
+            }
+        }
+    }
+
+    private fun isComponentAvailable(entry: FeatureEntry): Boolean {
+        val component = ComponentName(entry.packageName, entry.className)
+
+        return try {
+            val info =
+                requireContext().packageManager.getActivityInfo(
+                    component,
+                    PackageManager.ComponentInfoFlags.of(0),
+                )
+
+            info.exported && info.enabled
+        } catch (_: PackageManager.NameNotFoundException) {
+            false
+        }
+    }
+
+    private data class FeatureEntry(
+        val title: String,
+        val summary: String,
+        val packageName: String,
+        val className: String,
+    )
+}

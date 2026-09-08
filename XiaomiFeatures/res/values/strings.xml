@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Xiaomi Features</string>
+    <string name="settings_summary">Xiaomi-specific hardware features and tuning</string>
+
+    <string name="category_display">Display</string>
+    <string name="category_touch">Gaming &amp; touch</string>
+
+    <string name="dc_dimming_title">DC Dimming</string>
+    <string name="dc_dimming_summary">Reduce PWM flicker at low brightness</string>
+
+    <string name="saturation_title">Display saturation</string>
+    <string name="saturation_summary">Adjust display color saturation</string>
+
+    <string name="xiaomi_touch_title">Xiaomi Touch</string>
+    <string name="xiaomi_touch_summary">Touch profiles for RisingOS GameSpace apps</string>
+
+    <string name="feature_unavailable">Feature unavailable on this build</string>
+    <string name="category_hardware">Hardware</string>
+    <string name="clear_speaker_title">Clear speaker</string>
+    <string name="clear_speaker_summary">Play a 30-second cleaning tone to help expel water and debris from the speakers</string>
+    <string name="touch_diagnostics_title">Touch diagnostics</string>
+    <string name="touch_diagnostics_summary">View the current Xiaomi touch backend values</string>
+</resources>

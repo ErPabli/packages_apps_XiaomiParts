@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Xiaomi Features</string>
+    <string name="settings_summary">Funciones y ajustes específicos del hardware Xiaomi</string>
+
+    <string name="category_display">Pantalla</string>
+    <string name="category_touch">Gaming y táctil</string>
+
+    <string name="dc_dimming_title">DC Dimming</string>
+    <string name="dc_dimming_summary">Reduce el parpadeo PWM con bajo brillo</string>
+
+    <string name="saturation_title">Saturación de pantalla</string>
+    <string name="saturation_summary">Ajusta la saturación de color de la pantalla</string>
+
+    <string name="xiaomi_touch_title">Xiaomi Touch</string>
+    <string name="xiaomi_touch_summary">Perfiles táctiles para las aplicaciones de Espacio de juego</string>
+
+    <string name="feature_unavailable">Función no disponible en esta compilación</string>
+    <string name="category_hardware">Hardware</string>
+    <string name="clear_speaker_title">Limpiar altavoces</string>
+    <string name="clear_speaker_summary">Reproduce un tono de limpieza de 30 segundos para ayudar a expulsar agua y suciedad de los altavoces</string>
+    <string name="touch_diagnostics_title">Diagnóstico táctil</string>
+    <string name="touch_diagnostics_summary">Consulta los valores actuales del backend táctil Xiaomi</string>
+</resources>

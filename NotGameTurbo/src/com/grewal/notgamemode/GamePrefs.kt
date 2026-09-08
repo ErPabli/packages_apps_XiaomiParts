@@ -26,6 +26,24 @@ class GamePrefs(context: Context) {
         customPackages = customPackages.toMutableSet().apply { remove(pkg) }
     }
 
+
+    fun cleanupLegacyPreferences() {
+        val editor = prefs.edit()
+
+        prefs.all.keys.forEach { key ->
+            if (
+                key == KEY_CUSTOM ||
+                key.startsWith("super_") ||
+                key.startsWith("expert_") ||
+                key.startsWith("expertpreset_")
+            ) {
+                editor.remove(key)
+            }
+        }
+
+        editor.apply()
+    }
+
     fun isEnabled(pkg: String) = prefs.getBoolean(enabledKey(pkg), false)
 
     fun isSuperReport(pkg: String) = prefs.getBoolean(superKey(pkg), true)

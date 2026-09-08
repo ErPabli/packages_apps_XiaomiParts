@@ -1,8 +1,3 @@
-/*
- * SPDX-FileCopyrightText: The LineageOS Project
- * SPDX-License-Identifier: Apache-2.0
- */
-
 package com.grewal.notgamemode
 
 import android.os.Bundle
@@ -17,20 +12,16 @@ class DebugFragment : SettingsBasePreferenceFragment() {
 
     private val modes =
         listOf(
-            "Game_Mode" to 0,
-            "Active_MODE" to 1,
-            "UP_THRESHOLD" to 2,
-            "Tolerance" to 3,
-            "Aim_Sensitivity" to 4,
-            "Tap_Stability" to 5,
-            "Expert_Mode" to 6,
-            "Edge_Filter" to 7,
-            "Panel_Orientation" to 8,
-            "Report_Rate" to 9,
-            "Super_Report" to 202,
+            "Game Mode" to TouchFeatureManager.TOUCH_GAME_MODE,
+            "Touch-up threshold" to TouchFeatureManager.TOUCH_UP_THRESHOLD,
+            "Tolerance" to TouchFeatureManager.TOUCH_TOLERANCE,
+            "Edge rejection" to TouchFeatureManager.TOUCH_EDGE_FILTER,
         )
 
-    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+    override fun onCreatePreferences(
+        savedInstanceState: Bundle?,
+        rootKey: String?,
+    ) {
         val context = requireContext()
         val screen = preferenceManager.createPreferenceScreen(context)
 
@@ -52,6 +43,7 @@ class DebugFragment : SettingsBasePreferenceFragment() {
                     isSelectable = false
                     isIconSpaceReserved = false
                 }
+
             screen.addPreference(pref)
             rows.add(pref to mode)
         }
@@ -61,19 +53,59 @@ class DebugFragment : SettingsBasePreferenceFragment() {
     }
 
     private fun refresh() {
-        rows.forEach { (pref, _) -> pref.summary = getString(R.string.debug_querying) }
+        rows.forEach { (pref, _) ->
+            pref.summary = getString(R.string.debug_querying)
+        }
+
         val handler = Handler(Looper.getMainLooper())
+
         Thread {
-                val results =
-                    rows.map { (pref, mode) -> pref to TouchFeatureManager.queryMode(mode) }
-                handler.post { results.forEach { (pref, q) -> pref.summary = format(q) } }
+            val available = TouchFeatureManager.isAvailable()
+
+            val results =
+                if (available) {
+                    rows.map { (pref, mode) ->
+                        pref to TouchFeatureManager.queryMode(mode)
+                    }
+                } else {
+                    emptyList()
+                }
+
+            handler.post {
+                if (!available) {
+                    rows.forEach { (pref, _) ->
+                        pref.summary = getString(R.string.debug_backend_unavailable)
+                    }
+                } else {
+                    results.forEach { (pref, query) ->
+                        pref.summary = format(query)
+                    }
+                }
             }
-            .start()
+        }.start()
     }
 
-    private fun format(q: TouchFeatureManager.ModeQuery): String {
-        fun s(v: Int?) = v?.toString() ?: "—"
-        val values = q.values?.joinToString(",", "[", "]") ?: "—"
-        return "cur=${s(q.cur)}  def=${s(q.def)}  min=${s(q.min)}  max=${s(q.max)}  values=$values"
+    private fun format(query: TouchFeatureManager.ModeQuery): String {
+        fun value(v: Int?) = v?.toString() ?: "—"
+
+        val values =
+            query.values?.joinToString(
+                separator = ",",
+                prefix = "[",
+                postfix = "]",
+            ) ?: "—"
+
+        return buildString {
+            append("actual=")
+            append(value(query.cur))
+            append("  predeterminado=")
+            append(value(query.def))
+            append("  min=")
+            append(value(query.min))
+            append("  max=")
+            append(value(query.max))
+            append("  valores=")
+            append(values)
+        }
     }
 }

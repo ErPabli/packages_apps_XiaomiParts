@@ -31,8 +31,6 @@ object TouchFeatureManager {
         linkedMapOf(
             TOUCH_UP_THRESHOLD to ModeRange(0, 4, 3),
             TOUCH_TOLERANCE to ModeRange(0, 4, 2),
-            TOUCH_AIM_SENSITIVITY to ModeRange(0, 4, 2),
-            TOUCH_TAP_STABILITY to ModeRange(0, 4, 2),
             TOUCH_EDGE_FILTER to ModeRange(0, 3, 2),
         )
 
