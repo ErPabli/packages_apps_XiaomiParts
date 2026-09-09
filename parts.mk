@@ -22,6 +22,10 @@ ifeq ($(TARGET_USE_DCDIMMING),true)
 PRODUCT_PACKAGES += \
     DcDimming
 endif
+ifeq ($(TARGET_USE_HBM),true)
+PRODUCT_PACKAGES += \
+    Hbm
+endif
 ifeq ($(TARGET_USE_KPROFILES),true)
 PRODUCT_PACKAGES += \
     KProfiles

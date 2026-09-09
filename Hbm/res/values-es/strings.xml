@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hbm_title">Modo de brillo alto</string>
+    <string name="hbm_enable_title">Modo de brillo alto</string>
+    <string name="hbm_enable_summary">Aumenta el brillo del panel por encima del rango normal</string>
+    <string name="hbm_not_supported">El modo de brillo alto no es compatible con esta pantalla</string>
+    <string name="hbm_apply_failed">No se pudo cambiar el modo de brillo alto</string>
+</resources>

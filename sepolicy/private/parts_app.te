@@ -45,3 +45,5 @@ binder_call(parts_app, gpuservice)
 # ro.input.resampling
 # viewroot.profile_rendering
 dontaudit parts_app default_prop:file read;
+
+# Xiaomi High Brightness Mode

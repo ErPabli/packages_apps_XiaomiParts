@@ -185,34 +185,20 @@ public class ThermalSettingsFragment extends Fragment
 
     private int getStateDrawable(int state) {
         switch (state) {
-            case ThermalUtils.STATE_GAMING_HEAVY:
-                return R.drawable.ic_thermal_gaming;
-            case ThermalUtils.STATE_GAMING_MEDIUM:
-                return R.drawable.ic_thermal_gaming;
-            case ThermalUtils.STATE_GAMING_LIGHT:
-                return R.drawable.ic_thermal_gaming;
-            case ThermalUtils.STATE_BENCHMARK:
-                return R.drawable.ic_thermal_benchmark;
-            case ThermalUtils.STATE_CAMERA:
-                return R.drawable.ic_thermal_camera;
-            case ThermalUtils.STATE_CAMERA_4K:
-                return R.drawable.ic_thermal_camera;
-            case ThermalUtils.STATE_STREAMING:
-                return R.drawable.ic_thermal_streaming;
-            case ThermalUtils.STATE_VIDEO_CHAT:
-                return R.drawable.ic_thermal_streaming;
-            case ThermalUtils.STATE_NAVIGATION:
-                return R.drawable.ic_thermal_navigation;
             case ThermalUtils.STATE_PHONE:
                 return R.drawable.ic_thermal_dialer;
-            case ThermalUtils.STATE_DIALER:
-                return R.drawable.ic_thermal_streaming;
-            case ThermalUtils.STATE_YUANSHEN:
+            case ThermalUtils.STATE_GAMING:
                 return R.drawable.ic_thermal_gaming;
-            case ThermalUtils.STATE_HIGHFPS:
-                return R.drawable.ic_thermal_gaming;
-            case ThermalUtils.STATE_CHARGE:
-                return R.drawable.ic_thermal_charge;
+            case ThermalUtils.STATE_NOLIMITS:
+                return R.drawable.ic_thermal_benchmark;
+            case ThermalUtils.STATE_CLASS0:
+                return R.drawable.ic_thermal_default;
+            case ThermalUtils.STATE_CAMERA:
+            case ThermalUtils.STATE_CAMERA_4K:
+            case ThermalUtils.STATE_CAMERA_8K:
+                return R.drawable.ic_thermal_camera;
+            case ThermalUtils.STATE_NAVIGATION:
+                return R.drawable.ic_thermal_navigation;
             case ThermalUtils.STATE_DEFAULT:
             default:
                 return R.drawable.ic_thermal_default;
@@ -243,20 +229,14 @@ public class ThermalSettingsFragment extends Fragment
         private final LayoutInflater inflater;
         private final int[] items = {
                 R.string.thermal_default,
-                R.string.thermal_gaming_heavy,
-                R.string.thermal_gaming_medium,
-                R.string.thermal_gaming_light,
-                R.string.thermal_benchmark,
+                R.string.thermal_phone,
+                R.string.thermal_gaming,
+                R.string.thermal_nolimits,
+                R.string.thermal_class0,
                 R.string.thermal_camera,
                 R.string.thermal_camera_4k,
-                R.string.thermal_streaming,
-                R.string.thermal_video_chat,
-                R.string.thermal_navigation,
-                R.string.thermal_phone,
-                R.string.thermal_dialer,
-                R.string.thermal_yuanshen,
-                R.string.thermal_highfps,
-                R.string.thermal_charge
+                R.string.thermal_camera_8k,
+                R.string.thermal_navigation
         };
 
         private ModeAdapter(Context context) {
@@ -291,6 +271,27 @@ public class ThermalSettingsFragment extends Fragment
             view.setText(items[position]);
             view.setTextSize(14f);
 
+            return view;
+        }
+
+        @Override
+        public View getDropDownView(
+                int position,
+                View convertView,
+                ViewGroup parent) {
+            TextView view;
+
+            if (convertView instanceof TextView) {
+                view = (TextView) convertView;
+            } else {
+                view = (TextView) inflater.inflate(
+                        R.layout.thermal_spinner_dropdown_item,
+                        parent,
+                        false
+                );
+            }
+
+            view.setText(items[position]);
             return view;
         }
     }
@@ -342,21 +343,15 @@ public class ThermalSettingsFragment extends Fragment
 
             String pkg = entry.info.packageName;
             int userState = mThermalUtils.getStateForPackage(pkg);
-            int effectiveState = mThermalUtils.getEffectiveStateForPackage(pkg);
+            int effectiveState = userState;
 
             // Show user-assigned state in spinner; show Default if not assigned
             holder.mode.setSelection(userState, false);
             holder.mode.setTag(entry);
-
-            // State icon always shows the effective (actually applied) profile
-            holder.stateIcon.setImageResource(getStateDrawable(effectiveState));
-
-            // Dim the state icon if it's auto-detected (not user-assigned)
-            if (userState == ThermalUtils.STATE_DEFAULT && effectiveState != ThermalUtils.STATE_DEFAULT) {
-                holder.stateIcon.setAlpha(0.4f);
-            } else {
-                holder.stateIcon.setAlpha(1.0f);
-            }
+            holder.stateIcon.setImageResource(
+                    getStateDrawable(effectiveState)
+            );
+            holder.stateIcon.setAlpha(1.0f);
         }
 
         private void setEntries(List<ApplicationsState.AppEntry> entries,

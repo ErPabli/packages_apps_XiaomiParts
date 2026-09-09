@@ -26,8 +26,13 @@ class GameModeService : Service() {
 
     private val poll = object : Runnable {
         override fun run() {
-            update()
-            handler.postDelayed(this, POLL_INTERVAL_MS)
+            try {
+                update()
+            } catch (e: RuntimeException) {
+                Log.e(TAG, "Game mode polling failed", e)
+            } finally {
+                handler.postDelayed(this, POLL_INTERVAL_MS)
+            }
         }
     }
 

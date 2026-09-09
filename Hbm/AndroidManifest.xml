@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.hbm"
+    android:sharedUserId="android.uid.system">
+
+    <application
+        android:label="@string/hbm_title"
+        android:theme="@style/Theme.SubSettingsBase">
+
+        <activity
+            android:name=".HbmActivity"
+            android:exported="true"
+            android:label="@string/hbm_title"
+            android:theme="@style/Theme.SubSettingsBase" />
+
+    </application>
+
+</manifest>

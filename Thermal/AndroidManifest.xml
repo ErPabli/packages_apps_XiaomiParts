@@ -47,11 +47,7 @@
             android:exported="true"
             android:label="@string/thermal_title"
             android:theme="@style/Theme.SubSettingsBase">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-
-            <meta-data
+<meta-data
                 android:name="com.android.settings.category"
                 android:value="com.android.settings.category.ia.battery" />
             <meta-data

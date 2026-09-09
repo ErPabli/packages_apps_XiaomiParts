@@ -30,6 +30,13 @@ class XiaomiFeaturesFragment : SettingsBasePreferenceFragment() {
                     className = "com.android.dcdimming.DcDimmingSettingsActivity",
                 ),
                 FeatureEntry(
+                    title = getString(R.string.hbm_title),
+                    summary = getString(R.string.hbm_summary),
+                    packageName = "com.android.hbm",
+                    className = "com.android.hbm.HbmActivity",
+                ),
+
+                FeatureEntry(
                     title = getString(R.string.saturation_title),
                     summary = getString(R.string.saturation_summary),
                     packageName = "com.android.saturation",
@@ -66,6 +73,12 @@ class XiaomiFeaturesFragment : SettingsBasePreferenceFragment() {
                     summary = getString(R.string.clear_speaker_summary),
                     packageName = "com.android.clearspeaker",
                     className = "com.android.clearspeaker.ClearSpeakerActivity",
+                ),
+                FeatureEntry(
+                    title = getString(R.string.thermal_profiles_title),
+                    summary = getString(R.string.thermal_profiles_summary),
+                    packageName = "com.android.thermal",
+                    className = "com.android.thermal.ThermalActivity",
                 ),
             ),
         )

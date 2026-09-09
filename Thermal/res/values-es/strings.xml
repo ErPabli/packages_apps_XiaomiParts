@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="thermal_title">Perfiles térmicos</string>
+    <string name="thermal_summary">Asigna perfiles térmicos Xiaomi a aplicaciones individuales</string>
+
+    <string name="thermal_default">Predeterminado</string>
+    <string name="thermal_phone">Teléfono</string>
+    <string name="thermal_gaming">Juego</string>
+    <string name="thermal_nolimits">Sin límites</string>
+    <string name="thermal_class0">Clase 0</string>
+    <string name="thermal_camera">Cámara</string>
+    <string name="thermal_camera_4k">Cámara / vídeo 4K</string>
+    <string name="thermal_camera_8k">Cámara / vídeo 8K</string>
+    <string name="thermal_navigation">Navegación</string>
+
+</resources>

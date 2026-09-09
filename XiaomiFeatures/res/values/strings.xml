@@ -21,4 +21,8 @@
     <string name="clear_speaker_summary">Play a 30-second cleaning tone to help expel water and debris from the speakers</string>
     <string name="touch_diagnostics_title">Touch diagnostics</string>
     <string name="touch_diagnostics_summary">View the current Xiaomi touch backend values</string>
+    <string name="thermal_profiles_title">Thermal profiles</string>
+    <string name="thermal_profiles_summary">Assign Xiaomi thermal profiles to individual apps</string>
+    <string name="hbm_title">High brightness mode</string>
+    <string name="hbm_summary">Increase the display maximum brightness</string>
 </resources>

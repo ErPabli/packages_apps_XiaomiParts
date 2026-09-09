@@ -32,7 +32,7 @@ import java.util.List;
 public class ThermalService extends Service {
 
     private static final String TAG = "ThermalService";
-    private static final boolean DEBUG = false;
+    private static final boolean DEBUG = true;
 
     private String mPreviousApp;
     private ThermalUtils mThermalUtils;

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hbm_title">High brightness mode</string>
+    <string name="hbm_enable_title">High brightness mode</string>
+    <string name="hbm_enable_summary">Increase panel brightness beyond the normal brightness range</string>
+    <string name="hbm_not_supported">High brightness mode is not supported by this display</string>
+    <string name="hbm_apply_failed">Could not change high brightness mode</string>
+</resources>

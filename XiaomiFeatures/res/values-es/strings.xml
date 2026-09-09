@@ -21,4 +21,8 @@
     <string name="clear_speaker_summary">Reproduce un tono de limpieza de 30 segundos para ayudar a expulsar agua y suciedad de los altavoces</string>
     <string name="touch_diagnostics_title">Diagnóstico táctil</string>
     <string name="touch_diagnostics_summary">Consulta los valores actuales del backend táctil Xiaomi</string>
+    <string name="thermal_profiles_title">Perfiles térmicos</string>
+    <string name="thermal_profiles_summary">Asigna perfiles térmicos Xiaomi a aplicaciones individuales</string>
+    <string name="hbm_title">Modo de brillo alto</string>
+    <string name="hbm_summary">Aumenta el brillo máximo de la pantalla</string>
 </resources>

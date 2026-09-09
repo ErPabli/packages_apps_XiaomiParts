@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <SwitchPreference
+        android:key="hbm_enable"
+        android:title="@string/hbm_enable_title"
+        android:summary="@string/hbm_enable_summary"
+        android:persistent="false" />
+
+</PreferenceScreen>
