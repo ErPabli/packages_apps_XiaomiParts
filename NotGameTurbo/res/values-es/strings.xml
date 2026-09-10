@@ -1,25 +1,35 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Xiaomi Touch</string>
     <string name="settings_summary">Ajustes táctiles Xiaomi para las aplicaciones de Espacio de juego</string>
-
     <string name="games_category_title">Aplicaciones de Espacio de juego</string>
     <string name="no_games_summary">No hay aplicaciones registradas actualmente en Espacio de juego.</string>
-
     <string name="app_enable_title">Ajuste táctil personalizado</string>
     <string name="app_enable_summary">Aplica parámetros táctiles Xiaomi personalizados mientras esta aplicación esté activa</string>
     <string name="app_enabled">Ajuste táctil personalizado activado</string>
     <string name="app_default_tuning">Usando los ajustes táctiles predeterminados</string>
-
     <string name="tuning_category_title">Ajustes táctiles Xiaomi</string>
     <string name="tune_up_threshold">Umbral al levantar el dedo</string>
     <string name="tune_tolerance">Tolerancia táctil</string>
     <string name="tune_edge_filter">Rechazo de bordes</string>
-
     <string name="reset_title">Restablecer valores</string>
     <string name="reset_message">¿Restablecer los ajustes táctiles Xiaomi de esta aplicación?</string>
-
-    <string name="debug_title">Depuración del modo táctil</string>
     <string name="gamespace_managed_summary">Las aplicaciones se gestionan desde Espacio de juego de RisingOS. Xiaomi Touch solo añade ajustes táctiles específicos del dispositivo.</string>
-    <string name="debug_backend_unavailable">Backend Xiaomi Touch no disponible</string>
+    <string name="debug_title">Diagnóstico táctil</string>
+    <string name="debug_refresh">Actualizar valores</string>
+    <string name="debug_read_only_summary">Diagnóstico de solo lectura. No modifica ningún parámetro táctil.</string>
+    <string name="debug_game_mode">Modo juego</string>
+    <string name="debug_touch_up_threshold">Umbral de liberación táctil</string>
+    <string name="debug_touch_tolerance">Tolerancia táctil</string>
+    <string name="debug_edge_rejection">Rechazo de bordes</string>
+    <string name="debug_mode_title_format">%1$s (%2$d)</string>
+    <string name="debug_current">Actual</string>
+    <string name="debug_current_raw">RAW actual</string>
+    <string name="debug_range_summary">%1$s: %2$s · Predeterminado: %3$s · Mín.: %4$s · Máx.: %5$s · Valores: %6$s</string>
+    <string name="debug_backend">Backend táctil</string>
+    <string name="debug_backend_status">Estado del backend</string>
+    <string name="debug_backend_sysfs">Sysfs</string>
+    <string name="debug_backend_hal">TouchFeature HAL</string>
+    <string name="debug_backend_available">Disponible</string>
+    <string name="debug_backend_unavailable">No disponible</string>
 </resources>

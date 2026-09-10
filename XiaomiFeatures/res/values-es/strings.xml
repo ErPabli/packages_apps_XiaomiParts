@@ -25,4 +25,10 @@
     <string name="thermal_profiles_summary">Asigna perfiles térmicos Xiaomi a aplicaciones individuales</string>
     <string name="hbm_title">Modo de brillo alto</string>
     <string name="hbm_summary">Aumenta el brillo máximo de la pantalla</string>
+    <string name="category_sound">Sonido</string>
+    <string name="category_performance">Rendimiento</string>
+    <string name="category_gaming">Gaming</string>
+    <string name="category_diagnostics">Diagnóstico</string>
+    <string name="gamespace_title">GameSpace</string>
+    <string name="gamespace_summary">Gestiona juegos y funciones de gaming</string>
 </resources>

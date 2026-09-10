@@ -193,6 +193,17 @@ public final class ThermalUtils {
     }
 
     private boolean writeThermalValue(String value, String reason) {
+        String current = FileUtils.readOneLine(THERMAL_SCONFIG);
+
+        if (current != null && value.equals(current.trim())) {
+            Log.i(
+                    TAG,
+                    "Thermal profile already active: reason=" + reason
+                            + " sconfig=" + current.trim()
+            );
+            return true;
+        }
+
         boolean written = FileUtils.writeLine(
                 THERMAL_SCONFIG,
                 value

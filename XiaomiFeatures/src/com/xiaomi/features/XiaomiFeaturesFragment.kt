@@ -35,7 +35,6 @@ class XiaomiFeaturesFragment : SettingsBasePreferenceFragment() {
                     packageName = "com.android.hbm",
                     className = "com.android.hbm.HbmActivity",
                 ),
-
                 FeatureEntry(
                     title = getString(R.string.saturation_title),
                     summary = getString(R.string.saturation_summary),
@@ -55,18 +54,12 @@ class XiaomiFeaturesFragment : SettingsBasePreferenceFragment() {
                     packageName = "com.grewal.notgamemode",
                     className = "com.grewal.notgamemode.GameModeActivity",
                 ),
-                FeatureEntry(
-                    title = getString(R.string.touch_diagnostics_title),
-                    summary = getString(R.string.touch_diagnostics_summary),
-                    packageName = "com.grewal.notgamemode",
-                    className = "com.grewal.notgamemode.DebugActivity",
-                ),
             ),
         )
 
         addCategoryIfAvailable(
             screen = screen,
-            title = getString(R.string.category_hardware),
+            title = getString(R.string.category_sound),
             entries = listOf(
                 FeatureEntry(
                     title = getString(R.string.clear_speaker_title),
@@ -74,6 +67,13 @@ class XiaomiFeaturesFragment : SettingsBasePreferenceFragment() {
                     packageName = "com.android.clearspeaker",
                     className = "com.android.clearspeaker.ClearSpeakerActivity",
                 ),
+            ),
+        )
+
+        addCategoryIfAvailable(
+            screen = screen,
+            title = getString(R.string.category_performance),
+            entries = listOf(
                 FeatureEntry(
                     title = getString(R.string.thermal_profiles_title),
                     summary = getString(R.string.thermal_profiles_summary),
@@ -83,8 +83,31 @@ class XiaomiFeaturesFragment : SettingsBasePreferenceFragment() {
             ),
         )
 
-        // Thermal / performance intentionally omitted until the UMI
-        // thermal backend and sconfig mapping are validated.
+        addCategoryIfAvailable(
+            screen = screen,
+            title = getString(R.string.category_gaming),
+            entries = listOf(
+                FeatureEntry(
+                    title = getString(R.string.gamespace_title),
+                    summary = getString(R.string.gamespace_summary),
+                    packageName = "io.chaldeaprjkt.gamespace",
+                    className = "io.chaldeaprjkt.gamespace.settings.SettingsActivity",
+                ),
+            ),
+        )
+
+        addCategoryIfAvailable(
+            screen = screen,
+            title = getString(R.string.category_diagnostics),
+            entries = listOf(
+                FeatureEntry(
+                    title = getString(R.string.touch_diagnostics_title),
+                    summary = getString(R.string.touch_diagnostics_summary),
+                    packageName = "com.grewal.notgamemode",
+                    className = "com.grewal.notgamemode.DebugActivity",
+                ),
+            ),
+        )
 
         preferenceScreen = screen
     }

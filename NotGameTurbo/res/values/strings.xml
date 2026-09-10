@@ -1,12 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-     SPDX-FileCopyrightText: The LineageOS Project
-     SPDX-License-Identifier: Apache-2.0
--->
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Xiaomi Touch</string>
     <string name="settings_summary">Xiaomi touch tuning for RisingOS GameSpace apps</string>
-
     <string name="touchfeature_error_title">Touchfeature unavailable</string>
     <string name="touchfeature_error_message">Failed to bind the touchfeature service, or it was not found. Game mode won\'t work.</string>
     <string name="sysfs_error_title">Touch nodes unavailable</string>
@@ -17,56 +12,51 @@
     <string name="backend_switched_sysfs">Switched to touch nodes</string>
     <string name="retry">Retry</string>
     <string name="exit">Exit</string>
-
     <string name="games_category_title">GameSpace apps</string>
     <string name="custom_category_title">Custom apps</string>
-
     <string name="add_app_title">Add app…</string>
     <string name="add_app_dialog_title">Pick an app</string>
-
     <string name="remove_app_title">Remove app</string>
     <string name="remove_app_message">Remove %1$s from custom apps?</string>
     <string name="remove_app_confirm">Remove</string>
     <string name="add_app_summary">Long-press a custom app to remove it</string>
-
     <string name="no_games_summary">No apps are currently registered in RisingOS GameSpace.</string>
-
     <string name="app_enable_title">Custom touch tuning</string>
     <string name="app_enabled">Custom touch tuning enabled</string>
     <string name="app_enable_summary">Apply custom Xiaomi touch parameters while this GameSpace app is active</string>
     <string name="app_default_tuning">Using default touch tuning</string>
-
-    <string name="touch_test_title">Test polling rate</string>
-    <string name="touch_test_game_mode">Game mode</string>
-    <string name="touch_test_super_report">Super report</string>
-
-    <string name="super_report_title">Super report rate</string>
-    <string name="super_report_summary">480 Hz super-resolution reporting (game mode is 240 Hz)</string>
-
     <string name="tuning_category_title">Xiaomi touch tuning</string>
     <string name="tuning_unavailable_summary">Touch tuning is not available on this panel.</string>
     <string name="tune_up_threshold">Touch-up threshold</string>
     <string name="tune_tolerance">Jitter tolerance</string>
-    <string name="tune_aim_sensitivity">Aim sensitivity</string>
-    <string name="tune_tap_stability">Tap stability</string>
     <string name="tune_edge_filter">Edge rejection</string>
-
-    <string name="expert_mode_title">Expert mode</string>
-    <string name="expert_mode_summary">Use a built-in tuning preset instead of the manual values</string>
-    <string name="expert_preset_title">Expert preset</string>
-
-    <string name="debug_title">HAL mode debug</string>
+    <string name="debug_title">Touch diagnostic</string>
     <string name="debug_querying">Querying…</string>
-    <string name="debug_refresh">Refresh</string>
-
+    <string name="debug_refresh">Refresh values</string>
     <string name="reset_title">Reset to defaults</string>
     <string name="reset_message">Reset Xiaomi touch tuning for this app to defaults?</string>
-
-    <string name="game_mode_tile_title">Game Mode</string>
-    <string name="tile_add">Add Quick Settings tile</string>
-    <string name="tile_added">Tile added</string>
-    <string name="tile_not_added">Tile not added</string>
-    <string name="tile_already_added">Tile already added</string>
     <string name="gamespace_managed_summary">Apps are managed from RisingOS GameSpace. Xiaomi Touch only adds device-specific touch tuning.</string>
-    <string name="debug_backend_unavailable">Xiaomi Touch backend unavailable</string>
+    <string name="backend_unavailable">Xiaomi Touch backend unavailable</string>
+    <string name="debug_read_only_summary">Read-only diagnostic. No touch parameters are changed.</string>
+    <string name="debug_game_mode">Game mode</string>
+    <string name="debug_touch_up_threshold">Touch-up threshold</string>
+    <string name="debug_touch_tolerance">Touch tolerance</string>
+    <string name="debug_edge_rejection">Edge rejection</string>
+    <string name="debug_mode_title_format">%1$s (%2$d)</string>
+    <string name="debug_current">Current</string>
+    <string name="debug_current_raw">Current RAW</string>
+    <string name="debug_range_summary">%1$s: %2$s · Default: %3$s · Min: %4$s · Max: %5$s · Values: %6$s</string>
+    <string name="debug_backend_title">Touch backend</string>
+    <string name="debug_backend_status">Backend status</string>
+    <string name="debug_backend_sysfs">Sysfs</string>
+    <string name="debug_backend_hal">TouchFeature HAL</string>
+    <string name="debug_backend_available">Available</string>
+    <string name="debug_backend_unavailable">Unavailable</string>
+    <string name="debug_mode_game">Game mode</string>
+    <string name="debug_mode_up_threshold">Touch-up threshold</string>
+    <string name="debug_mode_tolerance">Touch tolerance</string>
+    <string name="debug_mode_edge_rejection">Edge rejection</string>
+    <string name="debug_values_format">%1$s: %2$s  ·  Default: %3$s  ·  Min: %4$s  ·  Max: %5$s  ·  Values: %6$s</string>
+    <string name="debug_backend_status_title">Backend status</string>
+    <string name="debug_backend_not_available">Unavailable</string>
 </resources>

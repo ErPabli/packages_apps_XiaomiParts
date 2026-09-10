@@ -15,17 +15,12 @@ object SysfsTouchBackend : TouchBackend {
     private const val BASE = "/sys/class/touch/touch_dev"
     private const val NODE_FILTERS = "$BASE/touch_filters"
     private const val NODE_GAME_MODE = "$BASE/game_mode"
-    private const val NODE_SAMPLE_RATE = "$BASE/bump_sample_rate"
 
     private val FILTER_IDS =
         mapOf(
             TouchFeatureManager.TOUCH_UP_THRESHOLD to 0,
             TouchFeatureManager.TOUCH_TOLERANCE to 1,
-            TouchFeatureManager.TOUCH_AIM_SENSITIVITY to 2,
-            TouchFeatureManager.TOUCH_TAP_STABILITY to 3,
             TouchFeatureManager.TOUCH_EDGE_FILTER to 4,
-            TouchFeatureManager.TOUCH_PANEL_ORIENTATION to 5,
-            TouchFeatureManager.TOUCH_EXPERT_MODE to 6,
         )
 
     private val FILTER_ROW = Regex("""\[(\d+)]:\s*(-?\d+)""")
@@ -40,7 +35,6 @@ object SysfsTouchBackend : TouchBackend {
     override fun setModeValue(mode: Int, value: Int) {
         when (mode) {
             TouchFeatureManager.TOUCH_GAME_MODE -> write(NODE_GAME_MODE, value.toString())
-            TouchFeatureManager.TOUCH_SUPER_REPORT -> write(NODE_SAMPLE_RATE, value.toString())
             else -> {
                 val filter =
                     FILTER_IDS[mode]
@@ -57,14 +51,10 @@ object SysfsTouchBackend : TouchBackend {
         val cur =
             when (mode) {
                 TouchFeatureManager.TOUCH_GAME_MODE -> readInt(NODE_GAME_MODE)
-                TouchFeatureManager.TOUCH_SUPER_REPORT -> readInt(NODE_SAMPLE_RATE)
                 else -> FILTER_IDS[mode]?.let { readFilter(it) }
             }
         val range =
             TouchFeatureManager.TUNING_RANGES[mode]
-                ?: TouchFeatureManager.EXPERT_RANGE.takeIf {
-                    mode == TouchFeatureManager.TOUCH_EXPERT_MODE
-                }
         return TouchFeatureManager.ModeQuery(
             cur = cur,
             def = range?.def,

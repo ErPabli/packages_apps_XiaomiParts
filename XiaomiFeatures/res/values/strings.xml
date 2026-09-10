@@ -25,4 +25,10 @@
     <string name="thermal_profiles_summary">Assign Xiaomi thermal profiles to individual apps</string>
     <string name="hbm_title">High brightness mode</string>
     <string name="hbm_summary">Increase the display maximum brightness</string>
+    <string name="category_sound">Sound</string>
+    <string name="category_performance">Performance</string>
+    <string name="category_gaming">Gaming</string>
+    <string name="category_diagnostics">Diagnostics</string>
+    <string name="gamespace_title">GameSpace</string>
+    <string name="gamespace_summary">Manage games and gaming features</string>
 </resources>
