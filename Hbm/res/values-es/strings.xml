@@ -1,8 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="hbm_title">Modo de brillo alto</string>
-    <string name="hbm_enable_title">Modo de brillo alto</string>
-    <string name="hbm_enable_summary">Aumenta el brillo del panel por encima del rango normal</string>
-    <string name="hbm_not_supported">El modo de brillo alto no es compatible con esta pantalla</string>
-    <string name="hbm_apply_failed">No se pudo cambiar el modo de brillo alto</string>
+    <string name="hbm_mode_title">Modo</string>
+    <string name="hbm_status_title">Estado</string>
+    <string name="hbm_threshold_title">Umbral de activación automática</string>
+    <string name="hbm_threshold_summary">Activa a partir de %1$d lux durante 3 segundos; retira a %2$d lux o menos durante 5 segundos.</string>
+    <string name="hbm_ambient_title">Luz ambiental</string>
+    <string name="hbm_ambient_value">%1$d lux</string>
+    <string name="hbm_ambient_idle">Sin lectura. El sensor solo se utiliza cuando puede funcionar el modo automático.</string>
+    <string name="hbm_behavior_title">Funcionamiento</string>
+    <string name="hbm_behavior_summary">El modo manual termina al apagar la pantalla o intervenir una protección. El automático se reanuda tras desbloquear y volver a medir la luz. Ambos se suspenden con ahorro de batería o restricciones térmicas. El panel conserva sus propias protecciones. Los umbrales automáticos son valores de prueba ajustables.</string>
+    <string name="hbm_not_supported">El modo de brillo alto no está disponible en esta pantalla.</string>
+    <string name="hbm_apply_failed">No se pudo aplicar el cambio. El control automático queda pausado; selecciona un modo para reintentar.</string>
+    <string name="hbm_starting">Comprobando el control de pantalla…</string>
+    <string name="hbm_paused_screen">Esperando a que la pantalla esté encendida y desbloqueada.</string>
+    <string name="hbm_paused_saver">Pausado por el ahorro de batería.</string>
+    <string name="hbm_thermal_unknown">Pausado: no se puede consultar el estado térmico.</string>
+    <string name="hbm_paused_heat">Pausado por restricciones térmicas.</string>
+    <string name="hbm_environment_unknown">Pausado: no se pudieron comprobar las condiciones de la pantalla.</string>
+    <string name="hbm_other_request">El refuerzo ya estaba solicitado fuera de este control. Selecciona Desactivado antes de reintentar.</string>
+    <string name="hbm_release_pending">Esperando a que el panel confirme la retirada. Puede aplazarse durante el uso de la huella.</string>
+    <string name="hbm_requested">Refuerzo de brillo solicitado. El panel puede limitarlo por temperatura o uso de la huella.</string>
+    <string name="hbm_off">Este control no solicita refuerzo de brillo.</string>
+    <string name="hbm_no_sensor">Modo automático no disponible: no se pudo iniciar el sensor de luz.</string>
+    <string name="hbm_wait_sensor">Esperando una lectura válida de luz.</string>
+    <string name="hbm_wait_light">El modo automático espera luz intensa mantenida.</string>
+    <string name="hbm_owner_only">Disponible solo para el usuario principal.</string>
+    <string-array name="hbm_modes">
+        <item>Desactivado</item>
+        <item>Manual</item>
+        <item>Automático</item>
+    </string-array>
 </resources>

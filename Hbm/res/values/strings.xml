@@ -1,8 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="hbm_title">High brightness mode</string>
-    <string name="hbm_enable_title">High brightness mode</string>
-    <string name="hbm_enable_summary">Increase panel brightness beyond the normal brightness range</string>
-    <string name="hbm_not_supported">High brightness mode is not supported by this display</string>
-    <string name="hbm_apply_failed">Could not change high brightness mode</string>
+    <string name="hbm_mode_title">Mode</string>
+    <string name="hbm_status_title">Status</string>
+    <string name="hbm_threshold_title">Automatic activation threshold</string>
+    <string name="hbm_threshold_summary">Enable at %1$d lux for 3 seconds; release at %2$d lux or less for 5 seconds.</string>
+    <string name="hbm_ambient_title">Ambient light</string>
+    <string name="hbm_ambient_value">%1$d lux</string>
+    <string name="hbm_ambient_idle">No reading. The sensor is used only while automatic mode can operate.</string>
+    <string name="hbm_behavior_title">How it works</string>
+    <string name="hbm_behavior_summary">Manual lasts until the screen turns off or a protection intervenes. Automatic resumes after unlocking and measuring the light again. Both pause for battery saver or thermal restrictions. The panel retains its own protections. Automatic thresholds are adjustable trial values.</string>
+    <string name="hbm_not_supported">High brightness mode is unavailable on this display.</string>
+    <string name="hbm_apply_failed">Could not apply the change. Automatic control is paused; select a mode to retry.</string>
+    <string name="hbm_starting">Checking display control…</string>
+    <string name="hbm_paused_screen">Waiting for the screen to be on and unlocked.</string>
+    <string name="hbm_paused_saver">Paused by battery saver.</string>
+    <string name="hbm_thermal_unknown">Paused: thermal status is unavailable.</string>
+    <string name="hbm_paused_heat">Paused by thermal restrictions.</string>
+    <string name="hbm_environment_unknown">Paused: screen conditions could not be checked.</string>
+    <string name="hbm_other_request">Brightness boost was already requested outside this controller. Select Off before trying again.</string>
+    <string name="hbm_release_pending">Waiting for the panel to confirm release. This can be deferred during fingerprint use.</string>
+    <string name="hbm_requested">Brightness boost requested. The panel can limit it for temperature or fingerprint use.</string>
+    <string name="hbm_off">No brightness boost requested by this control.</string>
+    <string name="hbm_no_sensor">Automatic mode is unavailable: the light sensor could not be started.</string>
+    <string name="hbm_wait_sensor">Waiting for a valid light reading.</string>
+    <string name="hbm_wait_light">Automatic mode is waiting for sustained intense light.</string>
+    <string name="hbm_owner_only">Available only to the primary user.</string>
+    <string-array name="hbm_modes">
+        <item>Off</item>
+        <item>Manual</item>
+        <item>Automatic</item>
+    </string-array>
+    <string-array name="hbm_mode_values" translatable="false">
+        <item>off</item>
+        <item>manual</item>
+        <item>auto</item>
+    </string-array>
+    <string-array name="hbm_threshold_values" translatable="false">
+        <item>10000</item>
+        <item>20000</item>
+        <item>30000</item>
+        <item>50000</item>
+    </string-array>
+    <string-array name="hbm_threshold_labels" translatable="false">
+        <item>10 000 lux</item>
+        <item>20 000 lux</item>
+        <item>30 000 lux</item>
+        <item>50 000 lux</item>
+    </string-array>
 </resources>

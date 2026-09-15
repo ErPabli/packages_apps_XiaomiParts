@@ -13,6 +13,8 @@ public class HbmActivity extends CollapsingToolbarBaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        if (savedInstanceState != null) return;
+
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(

@@ -1,120 +1,66 @@
 package com.android.hbm;
 
 import android.os.Bundle;
-import android.util.Log;
-
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
-import androidx.preference.Preference.OnPreferenceChangeListener;
-import androidx.preference.SwitchPreference;
-
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
-import com.android.hbm.utils.FileUtils;
+public class HbmFragment extends SettingsBasePreferenceFragment {
+    private HbmController controller;
+    private ListPreference mode;
+    private ListPreference threshold;
+    private Preference status;
+    private Preference ambient;
+    private final Runnable refresh = this::updateState;
 
-public class HbmFragment extends SettingsBasePreferenceFragment
-        implements OnPreferenceChangeListener {
-
-    private static final String TAG = "XiaomiHBM";
-    private static final String KEY_HBM = "hbm_enable";
-
-    private static final String HBM_NODE =
-            "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm";
-
-    private SwitchPreference mHbmPreference;
-
-    @Override
-    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+    @Override public void onCreatePreferences(Bundle state, String rootKey) {
         addPreferencesFromResource(R.xml.hbm_settings);
-
-        mHbmPreference = findPreference(KEY_HBM);
-
-        if (mHbmPreference == null) {
-            Log.e(TAG, "HBM preference not found");
-            return;
-        }
-
-        if (!FileUtils.fileExists(HBM_NODE)) {
-            Log.e(TAG, "HBM node not found: " + HBM_NODE);
-
-            mHbmPreference.setEnabled(false);
-            mHbmPreference.setChecked(false);
-            mHbmPreference.setSummary(R.string.hbm_not_supported);
-            return;
-        }
-
-        mHbmPreference.setEnabled(true);
-        mHbmPreference.setOnPreferenceChangeListener(this);
-
+        controller = ((HbmApplication) requireActivity().getApplication()).controller();
+        mode = findPreference("hbm_mode");
+        threshold = findPreference("hbm_threshold");
+        status = findPreference("hbm_status");
+        ambient = findPreference("hbm_ambient");
+        mode.setOnPreferenceChangeListener((preference, value) -> {
+            if (controller != null) controller.setMode(value.toString());
+            return false; // Render the controller's acknowledged choice.
+        });
+        threshold.setOnPreferenceChangeListener((preference, value) -> {
+            if (controller != null) {
+                try { controller.setThreshold(Integer.parseInt(value.toString())); }
+                catch (NumberFormatException ignored) { }
+            }
+            return false;
+        });
         updateState();
     }
 
-    @Override
-    public void onResume() {
+    @Override public void onResume() {
         super.onResume();
+        if (controller != null) controller.subscribe(refresh);
+    }
 
-        if (mHbmPreference != null &&
-                FileUtils.fileExists(HBM_NODE)) {
-            updateState();
-        }
+    @Override public void onPause() {
+        if (controller != null) controller.unsubscribe(refresh);
+        super.onPause();
     }
 
     private void updateState() {
-        String value = FileUtils.readOneLine(HBM_NODE);
-
-        boolean enabled = value != null &&
-                value.trim().equals("1");
-
-        mHbmPreference.setChecked(enabled);
-        mHbmPreference.setSummary(R.string.hbm_enable_summary);
-
-        Log.i(
-                TAG,
-                "HBM state read: " +
-                        (enabled ? "enabled" : "disabled")
-        );
-    }
-
-    @Override
-    public boolean onPreferenceChange(
-            Preference preference,
-            Object newValue) {
-
-        if (!KEY_HBM.equals(preference.getKey())) {
-            return false;
+        if (controller == null) {
+            mode.setEnabled(false);
+            threshold.setEnabled(false);
+            status.setSummary(R.string.hbm_owner_only);
+            return;
         }
-
-        boolean enabled = (Boolean) newValue;
-
-        Log.i(TAG, "Setting HBM: " + enabled);
-
-        boolean success = FileUtils.writeLine(
-                HBM_NODE,
-                enabled ? "1" : "0"
-        );
-
-        if (!success) {
-            Log.e(TAG, "Failed to write HBM node");
-            mHbmPreference.setSummary(R.string.hbm_apply_failed);
-            return false;
-        }
-
-        String readback = FileUtils.readOneLine(HBM_NODE);
-        String expected = enabled ? "1" : "0";
-
-        if (readback == null || !expected.equals(readback.trim())) {
-            Log.e(
-                    TAG,
-                    "HBM readback mismatch: expected="
-                            + expected
-                            + " actual="
-                            + readback
-            );
-            mHbmPreference.setSummary(R.string.hbm_apply_failed);
-            return false;
-        }
-
-        Log.i(TAG, "HBM applied successfully: " + readback.trim());
-        mHbmPreference.setSummary(R.string.hbm_enable_summary);
-        return true;
+        HbmController.Snapshot value = controller.snapshot();
+        mode.setValue(value.mode);
+        mode.setSummary(mode.getEntry());
+        mode.setEnabled(value.supported);
+        threshold.setValue(Integer.toString(value.threshold));
+        threshold.setEnabled(value.supported && value.hasSensor && HbmController.AUTO.equals(value.mode));
+        threshold.setSummary(getString(R.string.hbm_threshold_summary,
+                value.threshold, (int) (value.threshold * HbmPolicy.EXIT_RATIO)));
+        status.setSummary(value.status);
+        ambient.setSummary(Float.isNaN(value.lux) ? getString(R.string.hbm_ambient_idle)
+                : getString(R.string.hbm_ambient_value, Math.round(value.lux)));
     }
 }

@@ -4,6 +4,11 @@
     android:sharedUserId="android.uid.system">
 
     <application
+        android:name=".HbmApplication"
+        android:persistent="true"
+        android:directBootAware="true"
+        android:defaultToDeviceProtectedStorage="true"
+        android:allowBackup="false"
         android:label="@string/hbm_title"
         android:theme="@style/Theme.SubSettingsBase">
 

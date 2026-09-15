@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen
-    xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <SwitchPreference
-        android:key="hbm_enable"
-        android:title="@string/hbm_enable_title"
-        android:summary="@string/hbm_enable_summary"
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference android:key="hbm_mode" android:title="@string/hbm_mode_title"
+        android:entries="@array/hbm_modes" android:entryValues="@array/hbm_mode_values"
         android:persistent="false" />
-
+    <Preference android:key="hbm_status" android:title="@string/hbm_status_title"
+        android:selectable="false" />
+    <ListPreference android:key="hbm_threshold" android:title="@string/hbm_threshold_title"
+        android:entries="@array/hbm_threshold_labels" android:entryValues="@array/hbm_threshold_values"
+        android:persistent="false" />
+    <Preference android:key="hbm_ambient" android:title="@string/hbm_ambient_title"
+        android:selectable="false" />
+    <Preference android:title="@string/hbm_behavior_title" android:summary="@string/hbm_behavior_summary"
+        android:selectable="false" />
 </PreferenceScreen>
