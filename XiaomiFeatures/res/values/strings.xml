@@ -31,4 +31,6 @@
     <string name="category_diagnostics">Diagnostics</string>
     <string name="gamespace_title">GameSpace</string>
     <string name="gamespace_summary">Manage games and gaming features</string>
+    <string name="voice_boost_title">Call earpiece boost</string>
+    <string name="voice_boost_summary">Extra volume for phone calls at maximum earpiece volume</string>
 </resources>

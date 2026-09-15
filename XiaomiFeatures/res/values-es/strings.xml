@@ -31,4 +31,6 @@
     <string name="category_diagnostics">Diagnóstico</string>
     <string name="gamespace_title">GameSpace</string>
     <string name="gamespace_summary">Gestiona juegos y funciones de gaming</string>
+    <string name="voice_boost_title">Refuerzo del auricular en llamadas</string>
+    <string name="voice_boost_summary">Volumen extra en llamadas con el auricular al máximo</string>
 </resources>

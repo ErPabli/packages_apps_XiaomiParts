@@ -62,6 +62,12 @@ class XiaomiFeaturesFragment : SettingsBasePreferenceFragment() {
             title = getString(R.string.category_sound),
             entries = listOf(
                 FeatureEntry(
+                    title = getString(R.string.voice_boost_title),
+                    summary = getString(R.string.voice_boost_summary),
+                    packageName = "com.xiaomi.voiceboost",
+                    className = "com.xiaomi.voiceboost.VoiceBoostActivity",
+                ),
+                FeatureEntry(
                     title = getString(R.string.clear_speaker_title),
                     summary = getString(R.string.clear_speaker_summary),
                     packageName = "com.android.clearspeaker",

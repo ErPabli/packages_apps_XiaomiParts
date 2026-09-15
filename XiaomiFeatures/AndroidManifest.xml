@@ -9,6 +9,7 @@
         <package android:name="com.android.clearspeaker" />
             <package android:name="com.android.thermal" />
             <package android:name="com.android.hbm" />
+            <package android:name="com.xiaomi.voiceboost" />
     </queries>
 
     <application
