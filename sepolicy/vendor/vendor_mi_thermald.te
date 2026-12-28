@@ -1,0 +1,2 @@
+# sconfig has its own label, so sysfs_thermal rules no longer cover it
+allow vendor_mi_thermald sysfs_thermal_sconfig:file rw_file_perms;

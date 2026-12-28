@@ -6,3 +6,6 @@ allow init sysfs_displayfeatures:file { setattr };
 
 # Xiaomi Touch - SM8250 / umi
 allow init vendor_sysfs_touch:file setattr;
+
+# Thermal profiles
+allow init sysfs_thermal_sconfig:file setattr;
