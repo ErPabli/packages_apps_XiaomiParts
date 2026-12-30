@@ -8,4 +8,7 @@ type sysfs_hgain, sysfs_type, fs_type;
 type sysfs_mgain, sysfs_type, fs_type;
 type sysfs_sgain, sysfs_type, fs_type;
 
+# NotGameMode runs as platform_app, whose MLS categories forbid writing s0 objects
+type sysfs_touch_gamemode, sysfs_type, fs_type, mlstrustedobject;
+
 # Xiaomi High Brightness Mode

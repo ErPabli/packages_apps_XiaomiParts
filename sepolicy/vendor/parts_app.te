@@ -5,7 +5,7 @@ type hal_touchfeature_xiaomi_service, hal_service_type, protected_service, servi
 allow parts_app hal_touchfeature_xiaomi_service:service_manager find;
 binder_call(parts_app, hal_touchfeature_xiaomi_default)
 
-allow parts_app vendor_sysfs_touch:file rw_file_perms;
+allow parts_app sysfs_touch_gamemode:file rw_file_perms;
 allow parts_app sysfs_thermal_sconfig:file rw_file_perms;
 
 # Xiaomi High Brightness Mode

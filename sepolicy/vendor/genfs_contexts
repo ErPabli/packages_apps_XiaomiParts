@@ -24,8 +24,8 @@ genfscon sysfs /kernel/sound_control/mic_gain                                   
 genfscon sysfs /kernel/sound_control/speaker_gain                                                            u:object_r:sysfs_sgain:s0
 
 # Xiaomi Touch - SM8250 / umi NotGameTurbo
-genfscon sysfs /devices/virtual/touch/touch_dev/game_mode        u:object_r:vendor_sysfs_touch:s0
-genfscon sysfs /devices/virtual/touch/touch_dev/bump_sample_rate u:object_r:vendor_sysfs_touch:s0
-genfscon sysfs /devices/virtual/touch/touch_dev/touch_filters     u:object_r:vendor_sysfs_touch:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/game_mode        u:object_r:sysfs_touch_gamemode:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/bump_sample_rate u:object_r:sysfs_touch_gamemode:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/touch_filters     u:object_r:sysfs_touch_gamemode:s0
 
 # Xiaomi High Brightness Mode
