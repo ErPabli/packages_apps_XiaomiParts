@@ -3,17 +3,20 @@ package com.grewal.notgamemode
 import android.app.Service
 import android.app.usage.UsageStatsManager
 import android.content.Intent
+import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.IBinder
 import android.os.PowerManager
 import android.util.Log
+import android.view.Display
 
 class GameModeService : Service() {
 
     private lateinit var prefs: GamePrefs
     private lateinit var usageStats: UsageStatsManager
     private lateinit var powerManager: PowerManager
+    private lateinit var displayManager: DisplayManager
     private lateinit var thread: HandlerThread
     private lateinit var handler: Handler
 
@@ -21,8 +24,20 @@ class GameModeService : Service() {
     private var gameModeActive = false
     private var activePkg: String? = null
 
-    private var savedGameMode: Int? = null
-    private var savedTuning: Map<Int, Int> = emptyMap()
+    private var defaultTuning: Map<Int, Int> = emptyMap()
+
+    // Also true at start: a previous instance may have died with game mode on.
+    private var restorePending = true
+
+    private val displayListener = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(displayId: Int) {}
+
+        override fun onDisplayRemoved(displayId: Int) {}
+
+        override fun onDisplayChanged(displayId: Int) {
+            if (displayId == Display.DEFAULT_DISPLAY && gameModeActive) syncOrientation()
+        }
+    }
 
     private val poll = object : Runnable {
         override fun run() {
@@ -45,6 +60,7 @@ class GameModeService : Service() {
 
         usageStats = getSystemService(UsageStatsManager::class.java)
         powerManager = getSystemService(PowerManager::class.java)
+        displayManager = getSystemService(DisplayManager::class.java)
 
         thread = HandlerThread(TAG).apply { start() }
         handler = Handler(thread.looper)
@@ -78,6 +94,8 @@ class GameModeService : Service() {
             return
         }
 
+        syncGameMode()
+
         val foreground = currentForegroundPackage() ?: lastForeground
         lastForeground = foreground
 
@@ -103,37 +121,63 @@ class GameModeService : Service() {
             return
         }
 
-        savedGameMode =
-            TouchFeatureManager.queryMode(
-                TouchFeatureManager.TOUCH_GAME_MODE
-            ).cur
-
-        savedTuning =
-            TouchFeatureManager.TUNING_RANGES.keys
-                .mapNotNull { mode ->
-                    TouchFeatureManager.queryMode(mode).cur?.let { mode to it }
-                }
-                .toMap()
+        defaultTuning = readDefaultTuning()
 
         Log.i(TAG, "GameSpace package active: $pkg")
-        Log.i(TAG, "saved game_mode=$savedGameMode")
-        Log.i(TAG, "saved tuning=$savedTuning")
+        Log.i(TAG, "default tuning=$defaultTuning")
 
         applyProfile(pkg)
-
-        TouchFeatureManager.setTuning(
-            TouchFeatureManager.TOUCH_GAME_MODE,
-            1,
-        )
+        syncOrientation()
+        TouchFeatureManager.setGameMode(true)
 
         activePkg = pkg
         gameModeActive = true
+        displayManager.registerDisplayListener(displayListener, handler)
+    }
+
+    // The driver defaults, not the current values, which may be left over from another game.
+    private fun readDefaultTuning(): Map<Int, Int> =
+        TouchFeatureManager.TUNING_RANGES.keys
+            .mapNotNull { mode ->
+                val query = TouchFeatureManager.queryMode(mode)
+                (query.def ?: query.cur)?.let { mode to it }
+            }
+            .toMap()
+
+    private fun syncOrientation() {
+        val rotation = displayManager.getDisplay(Display.DEFAULT_DISPLAY)?.rotation ?: return
+        val current =
+            TouchFeatureManager.queryMode(TouchFeatureManager.TOUCH_PANEL_ORIENTATION).cur
+        if (current != rotation) TouchFeatureManager.setPanelOrientation(rotation)
+    }
+
+    /** The ST driver drops a change while a finger stays on the panel, so check and retry. */
+    private fun syncGameMode() {
+        if (!gameModeActive && !restorePending) return
+
+        val current = TouchFeatureManager.queryMode(TouchFeatureManager.TOUCH_GAME_MODE).cur
+        if (gameModeActive) {
+            if (current == 0) TouchFeatureManager.setGameMode(true)
+            syncOrientation()
+        } else if (current == 1) {
+            if (defaultTuning.isEmpty()) defaultTuning = readDefaultTuning()
+            restoreDefaults()
+        } else {
+            restorePending = false
+        }
+    }
+
+    private fun restoreDefaults() {
+        defaultTuning.forEach { (mode, value) -> TouchFeatureManager.setTuning(mode, value) }
+        TouchFeatureManager.setPanelOrientation(0)
+        TouchFeatureManager.setGameMode(false)
+        restorePending = true
     }
 
     private fun applyProfile(pkg: String) {
-        // Restore baseline first so settings from one game cannot leak
+        // Restore the defaults first so settings from one game cannot leak
         // into another GameSpace app.
-        savedTuning.forEach { (mode, value) ->
+        defaultTuning.forEach { (mode, value) ->
             TouchFeatureManager.setTuning(mode, value)
         }
 
@@ -143,34 +187,23 @@ class GameModeService : Service() {
         }
 
         TouchFeatureManager.TUNING_RANGES.forEach { (mode, range) ->
-            val value = prefs.tuningValue(pkg, mode, range.def)
-            TouchFeatureManager.setTuning(mode, value)
-            Log.i(TAG, "applied tuning pkg=$pkg mode=$mode value=$value")
+            val level = prefs.tuningValue(pkg, mode, range.def)
+            val value = TouchFeatureManager.setTuningLevel(mode, level)
+            Log.i(TAG, "applied tuning pkg=$pkg mode=$mode level=$level value=$value")
         }
     }
 
     private fun stopGameMode() {
-        if (TouchFeatureManager.isAvailable()) {
-            savedTuning.forEach { (mode, value) ->
-                TouchFeatureManager.setTuning(mode, value)
-                Log.i(TAG, "restored tuning mode=$mode value=$value")
-            }
+        displayManager.unregisterDisplayListener(displayListener)
 
-            savedGameMode?.let { previous ->
-                TouchFeatureManager.setTuning(
-                    TouchFeatureManager.TOUCH_GAME_MODE,
-                    previous,
-                )
-                Log.i(TAG, "restored game_mode=$previous")
-            }
+        if (TouchFeatureManager.isAvailable()) {
+            restoreDefaults()
         } else {
             Log.w(TAG, "backend unavailable while restoring Xiaomi touch state")
         }
 
         Log.i(TAG, "GameSpace package inactive: $activePkg")
 
-        savedTuning = emptyMap()
-        savedGameMode = null
         activePkg = null
         gameModeActive = false
     }

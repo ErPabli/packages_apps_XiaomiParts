@@ -21,9 +21,12 @@ object SysfsTouchBackend : TouchBackend {
             TouchFeatureManager.TOUCH_UP_THRESHOLD to 0,
             TouchFeatureManager.TOUCH_TOLERANCE to 1,
             TouchFeatureManager.TOUCH_EDGE_FILTER to 4,
+            TouchFeatureManager.TOUCH_PANEL_ORIENTATION to 5,
         )
 
-    private val FILTER_ROW = Regex("""\[(\d+)]:\s*(-?\d+)""")
+    // "name[00]: 80 def=80 min=40 max=120"; the range is absent on older kernels.
+    private val FILTER_ROW =
+        Regex("""\[(\d+)]:\s*(-?\d+)(?:\s+def=(-?\d+)\s+min=(-?\d+)\s+max=(-?\d+))?""")
 
     override val id = Backend.SYSFS
 
@@ -48,30 +51,34 @@ object SysfsTouchBackend : TouchBackend {
     }
 
     override fun queryMode(mode: Int): TouchFeatureManager.ModeQuery {
-        val cur =
-            when (mode) {
-                TouchFeatureManager.TOUCH_GAME_MODE -> readInt(NODE_GAME_MODE)
-                else -> FILTER_IDS[mode]?.let { readFilter(it) }
-            }
-        val range =
-            TouchFeatureManager.TUNING_RANGES[mode]
+        if (mode == TouchFeatureManager.TOUCH_GAME_MODE) {
+            return TouchFeatureManager.ModeQuery(
+                cur = readInt(NODE_GAME_MODE),
+                def = 0,
+                min = 0,
+                max = 1,
+                values = null,
+            )
+        }
+        val row = FILTER_IDS[mode]?.let { readFilter(it) }
         return TouchFeatureManager.ModeQuery(
-            cur = cur,
-            def = range?.def,
-            min = range?.min,
-            max = range?.max,
+            cur = row?.getOrNull(0),
+            def = row?.getOrNull(1),
+            min = row?.getOrNull(2),
+            max = row?.getOrNull(3),
             values = null,
         )
     }
 
-    private fun readFilter(filter: Int): Int? =
+    /** Current value, default, minimum and maximum of a filter. */
+    private fun readFilter(filter: Int): List<Int?>? =
         read(NODE_FILTERS)
             ?.lineSequence()
             ?.mapNotNull { FILTER_ROW.find(it) }
             ?.firstOrNull { it.groupValues[1].toIntOrNull() == filter }
             ?.groupValues
-            ?.get(2)
-            ?.toIntOrNull()
+            ?.drop(2)
+            ?.map { it.toIntOrNull() }
 
     private fun readInt(path: String): Int? = read(path)?.trim()?.toIntOrNull()
 
