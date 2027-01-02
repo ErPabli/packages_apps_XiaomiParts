@@ -33,4 +33,7 @@
     <string name="gamespace_summary">Manage games and gaming features</string>
     <string name="voice_boost_title">Call earpiece boost</string>
     <string name="voice_boost_summary">Extra volume for phone calls at maximum earpiece volume</string>
+    <string name="category_alarm">Alarm</string>
+    <string name="power_off_alarm_title">Turn on for alarms</string>
+    <string name="power_off_alarm_summary">Start the phone before the next alarm if it is off</string>
 </resources>

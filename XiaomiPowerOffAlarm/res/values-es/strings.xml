@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_off_alarm_title">Encender para la alarma</string>
+    <string name="power_off_alarm_summary">Si el teléfono está apagado, se enciende unos 2 minutos antes de la próxima alarma</string>
+    <string name="power_off_alarm_unavailable">No disponible en este dispositivo o perfil</string>
+    <string name="power_off_alarm_error">No se ha podido activar el encendido para la alarma</string>
+    <string name="power_off_alarm_cancel_error">Es posible que el teléfono aún se encienda para la alarma anterior</string>
+</resources>

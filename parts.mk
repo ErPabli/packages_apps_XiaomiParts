@@ -14,6 +14,10 @@ PRODUCT_SOONG_NAMESPACES += \
 # ClearSpeaker is enabled for umi.
 PRODUCT_PACKAGES += \
     ClearSpeaker
+ifeq ($(TARGET_SUPPORTS_POWEROFFALARM),true)
+PRODUCT_PACKAGES += \
+    XiaomiPowerOffAlarm
+endif
 ifeq ($(TARGET_USE_SATURATIONSLIDER),true)
 PRODUCT_PACKAGES += \
     Saturation

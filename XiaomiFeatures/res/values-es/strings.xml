@@ -33,4 +33,7 @@
     <string name="gamespace_summary">Gestiona juegos y funciones de gaming</string>
     <string name="voice_boost_title">Refuerzo del auricular en llamadas</string>
     <string name="voice_boost_summary">Volumen extra en llamadas con el auricular al máximo</string>
+    <string name="category_alarm">Alarma</string>
+    <string name="power_off_alarm_title">Encender para la alarma</string>
+    <string name="power_off_alarm_summary">Enciende el teléfono antes de la próxima alarma si está apagado</string>
 </resources>

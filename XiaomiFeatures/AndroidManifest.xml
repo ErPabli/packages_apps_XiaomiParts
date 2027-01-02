@@ -10,6 +10,7 @@
             <package android:name="com.android.thermal" />
             <package android:name="com.android.hbm" />
             <package android:name="com.xiaomi.voiceboost" />
+        <package android:name="com.xiaomi.poweroffalarm" />
     </queries>
 
     <application

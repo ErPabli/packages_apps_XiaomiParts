@@ -78,6 +78,19 @@ class XiaomiFeaturesFragment : SettingsBasePreferenceFragment() {
 
         addCategoryIfAvailable(
             screen = screen,
+            title = getString(R.string.category_alarm),
+            entries = listOf(
+                FeatureEntry(
+                    title = getString(R.string.power_off_alarm_title),
+                    summary = getString(R.string.power_off_alarm_summary),
+                    packageName = "com.xiaomi.poweroffalarm",
+                    className = "com.xiaomi.poweroffalarm.PowerOffAlarmActivity",
+                ),
+            ),
+        )
+
+        addCategoryIfAvailable(
+            screen = screen,
             title = getString(R.string.category_performance),
             entries = listOf(
                 FeatureEntry(
